@@ -26,15 +26,23 @@
 =============================================================
 """
 
+import os
 import gymnasium as gym
+
+# =====================
+# 解决 Anaconda + VMware 的 OpenGL 渲染问题
+# =====================
+# Anaconda 自带的 OpenGL 库可能与系统冲突，以下设置强制使用系统的软件渲染
+os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1"
+os.environ["MESA_GL_VERSION_OVERRIDE"] = "3.3"
 
 # =====================
 # 1. 创建环境
 # =====================
 # gym.make() 用于创建环境实例
 # "CartPole-v1" 是环境的名字
-# render_mode="human" 会打开一个可视化窗口（可选，注释掉则不显示画面）
-# 如果你在没有图形界面的服务器上运行，请去掉 render_mode 参数
+# render_mode="human" 会打开一个可视化窗口，看到小车和杆子的动画
+# 如果渲染报错，去掉 render_mode="human" 即可用纯文本模式学习
 env = gym.make("CartPole-v1", render_mode="human")
 
 print("=" * 50)
