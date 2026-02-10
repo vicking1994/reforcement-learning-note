@@ -47,6 +47,7 @@ A2C (Advantage Actor-Critic) 的完整算法：
 =============================================================
 """
 
+import os
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
@@ -364,8 +365,9 @@ def plot_a2c(rewards, actor_losses, critic_losses, entropies, window=50):
     ax.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("06_actor_critic/a2c_training.png", dpi=150, bbox_inches='tight')
-    print("\n训练曲线已保存到 06_actor_critic/a2c_training.png")
+    save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "a2c_training.png")
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"\n训练曲线已保存到 {save_path}")
     plt.show()
 
 

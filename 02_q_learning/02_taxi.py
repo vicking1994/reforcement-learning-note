@@ -32,6 +32,7 @@ Taxi-v3 环境说明：
 =============================================================
 """
 
+import os
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
@@ -186,8 +187,9 @@ def plot_training_taxi(rewards: list, steps: list, window: int = 100):
     axes[1].grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("02_q_learning/taxi_training.png", dpi=150, bbox_inches='tight')
-    print("\n训练曲线已保存到 02_q_learning/taxi_training.png")
+    save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "taxi_training.png")
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"\n训练曲线已保存到 {save_path}")
     plt.show()
 
 

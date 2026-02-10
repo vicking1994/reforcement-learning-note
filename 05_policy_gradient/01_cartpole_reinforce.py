@@ -36,6 +36,7 @@ REINFORCE 算法（最简单的策略梯度方法）：
 =============================================================
 """
 
+import os
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
@@ -262,9 +263,9 @@ def plot_reinforce(rewards: list, losses: list, window: int = 50):
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("05_policy_gradient/reinforce_training.png", dpi=150,
-                bbox_inches='tight')
-    print("\n训练曲线已保存到 05_policy_gradient/reinforce_training.png")
+    save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reinforce_training.png")
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"\n训练曲线已保存到 {save_path}")
     plt.show()
 
 

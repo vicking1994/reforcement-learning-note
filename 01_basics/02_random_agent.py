@@ -22,6 +22,7 @@
 =============================================================
 """
 
+import os
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
@@ -123,8 +124,9 @@ def plot_rewards(rewards: list, env_name: str):
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("01_basics/random_agent_results.png", dpi=150, bbox_inches='tight')
-    print("\n图表已保存到 01_basics/random_agent_results.png")
+    save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "random_agent_results.png")
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"\n图表已保存到 {save_path}")
     plt.show()
 
 

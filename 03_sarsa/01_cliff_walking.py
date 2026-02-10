@@ -48,6 +48,7 @@ CliffWalking 环境：
 =============================================================
 """
 
+import os
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
@@ -234,8 +235,9 @@ def plot_comparison(sarsa_rewards: list, ql_rewards: list, window: int = 10):
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("03_sarsa/cliff_walking_comparison.png", dpi=150, bbox_inches='tight')
-    print("\n对比图已保存到 03_sarsa/cliff_walking_comparison.png")
+    save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cliff_walking_comparison.png")
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"\n对比图已保存到 {save_path}")
     plt.show()
 
 
