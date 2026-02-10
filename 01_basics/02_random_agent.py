@@ -25,6 +25,18 @@
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib
+
+# 设置中文字体（解决 Matplotlib 中文显示为方块/警告的问题）
+# 优先使用文泉驿微米黑，如果没有则回退到 sans-serif
+for font_name in ['WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'SimHei', 'Microsoft YaHei']:
+    try:
+        matplotlib.font_manager.findfont(font_name, fallback_to_default=False)
+        plt.rcParams['font.sans-serif'] = [font_name]
+        break
+    except ValueError:
+        continue
+plt.rcParams['axes.unicode_minus'] = False  # 解决负号显示为方块的问题
 
 
 def run_random_agent(env_name: str, num_episodes: int = 100, seed: int = 42):

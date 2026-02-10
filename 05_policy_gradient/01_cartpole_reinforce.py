@@ -39,10 +39,21 @@ REINFORCE 算法（最简单的策略梯度方法）：
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.distributions import Categorical
+
+# 设置中文字体
+for font_name in ['WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'SimHei', 'Microsoft YaHei']:
+    try:
+        matplotlib.font_manager.findfont(font_name, fallback_to_default=False)
+        plt.rcParams['font.sans-serif'] = [font_name]
+        break
+    except ValueError:
+        continue
+plt.rcParams['axes.unicode_minus'] = False
 
 
 class PolicyNetwork(nn.Module):
