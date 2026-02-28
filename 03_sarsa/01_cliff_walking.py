@@ -258,13 +258,13 @@ if __name__ == "__main__":
 
     for run in range(num_runs):
         # SARSA
-        env_sarsa = gym.make("CliffWalking-v0")
+        env_sarsa = gym.make("CliffWalking-v1")
         _, sarsa_rewards = sarsa(env_sarsa, NUM_EPISODES, MAX_STEPS,
                                  LEARNING_RATE, DISCOUNT_FACTOR, EPSILON)
         env_sarsa.close()
 
         # Q-Learning
-        env_ql = gym.make("CliffWalking-v0")
+        env_ql = gym.make("CliffWalking-v1")
         _, ql_rewards = q_learning(env_ql, NUM_EPISODES, MAX_STEPS,
                                     LEARNING_RATE, DISCOUNT_FACTOR, EPSILON)
         env_ql.close()
@@ -285,12 +285,12 @@ if __name__ == "__main__":
     print(f"Q-Learning: 平均奖励 = {np.mean(all_ql_rewards[-100:]):.1f}")
 
     # 展示策略可视化（单次运行的结果）
-    env_viz = gym.make("CliffWalking-v0")
+    env_viz = gym.make("CliffWalking-v1")
     sarsa_q, _ = sarsa(env_viz, NUM_EPISODES, MAX_STEPS,
                         LEARNING_RATE, DISCOUNT_FACTOR, EPSILON)
     env_viz.close()
 
-    env_viz = gym.make("CliffWalking-v0")
+    env_viz = gym.make("CliffWalking-v1")
     ql_q, _ = q_learning(env_viz, NUM_EPISODES, MAX_STEPS,
                           LEARNING_RATE, DISCOUNT_FACTOR, EPSILON)
     env_viz.close()

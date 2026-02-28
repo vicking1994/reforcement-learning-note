@@ -12,7 +12,7 @@
 |------|------|----------|------|
 | 01_basics | 基础概念 | 认识环境、状态、动作、奖励 | CartPole-v1 |
 | 02_q_learning | Q-Learning | 表格型 Q-Learning，贝尔曼方程 | FrozenLake-v1, Taxi-v3 |
-| 03_sarsa | SARSA | On-policy vs Off-policy 对比 | CliffWalking-v0 |
+| 03_sarsa | SARSA | On-policy vs Off-policy 对比 | CliffWalking-v1 |
 | 04_dqn | DQN | 深度Q网络，经验回放，目标网络 | CartPole-v1 |
 | 05_policy_gradient | 策略梯度 | REINFORCE 算法 | CartPole-v1 |
 | 06_actor_critic | Actor-Critic | A2C，优势函数 | CartPole-v1 |
