@@ -81,7 +81,7 @@ def train_q_learning(env, num_episodes: int, max_steps: int):
 
     for episode in range(num_episodes):
         # 重置环境
-        state, info = env.reset(seed=int(42+epsilon*100))
+        state, info = env.reset()
         total_reward = 0
 
         for step in range(max_steps):
@@ -147,7 +147,7 @@ def print_q_table(q_table: np.ndarray):
 
 
 def run_policy_with_render(env_name: str, q_table: np.ndarray, num_episodes: int = 3,
-                           max_steps: int = 100, step_delay: float = 8,
+                           max_steps: int = 100, step_delay: float = 1,
                            is_slippery: bool = False):
     """
     用训练好的 Q 表执行策略，并可视化（弹窗或终端动画）。
@@ -169,7 +169,7 @@ def run_policy_with_render(env_name: str, q_table: np.ndarray, num_episodes: int
     action_names = ["←左", "↓下", "→右", "↑上"]
 
     for episode in range(num_episodes):
-        state, info = env.reset()
+        state, info = env.reset(seed=42)
         total_reward = 0
         step_count = 0
         print(f"\n--- 演示回合 {episode + 1}/{num_episodes} ---")
