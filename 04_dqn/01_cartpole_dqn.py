@@ -48,7 +48,7 @@ from dqn_agent import DQNAgent
 # =====================
 # 超参数
 # =====================
-NUM_EPISODES = 500        # 训练回合数
+NUM_EPISODES = 3000        # 训练回合数
 MAX_STEPS = 500           # 每回合最大步数（CartPole-v1 上限就是500）
 EVAL_EVERY = 50           # 每隔多少回合评估一次
 SOLVED_REWARD = 475       # 连续达到此奖励认为"解决"了
@@ -59,10 +59,14 @@ LEARNING_RATE = 1e-3      # 学习率
 GAMMA = 0.99              # 折扣因子
 EPSILON_START = 1.0       # 初始探索率
 EPSILON_END = 0.01        # 最终探索率
-EPSILON_DECAY = 0.995     # 探索率衰减（每回合乘以此值）
+EPSILON_DECAY = 0.997     # 探索率衰减（每回合乘以此值）
 BUFFER_SIZE = 10000       # 经验回放容量
-BATCH_SIZE = 64           # 训练批次大小
+BATCH_SIZE = 128           # 训练批次大小
 TARGET_UPDATE = 10        # 目标网络更新频率（每 N 回合）
+
+# 模型保存路径（训练结束后写入）
+MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(MODEL_DIR, "cartpole_dqn.pth")
 
 
 def train():
@@ -157,6 +161,22 @@ def train():
     return agent, episode_rewards, episode_losses
 
 
+def save_model(agent: DQNAgent, path: str = None):
+    """保存 DQN 模型及构建智能体所需的配置到文件"""
+    path = path or MODEL_PATH
+    state_dim = agent.q_network.network[0].in_features
+    action_dim = agent.q_network.network[-1].out_features
+    hidden_dim = agent.q_network.network[0].out_features
+    torch.save({
+        "q_network_state_dict": agent.q_network.state_dict(),
+        "state_dim": state_dim,
+        "action_dim": action_dim,
+        "hidden_dim": hidden_dim,
+    }, path)
+    print(f"模型已保存到 {path}")
+    return path
+
+
 def evaluate(agent: DQNAgent, num_episodes: int = 20):
     """评估训练好的智能体"""
     env = gym.make("CartPole-v1")
@@ -241,6 +261,9 @@ if __name__ == "__main__":
 
     # 训练
     agent, rewards, losses = train()
+
+    # 保存模型到文件
+    save_model(agent)
 
     # 评估
     print("\n" + "=" * 60)
