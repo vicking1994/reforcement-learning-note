@@ -210,7 +210,7 @@ def run_policy_with_render(env_name: str, q_table: np.ndarray, num_episodes: int
     print("\n演示结束。")
 
 
-env = gym.make('FrozenLake-v1', is_slippery=True)
+env = gym.make('FrozenLake-v1', is_slippery=False)
 q_table, rewards_per_episode = train_q_learning(env, NUM_EPISODES, MAX_STEPS)
 
 print("训练完成！")
@@ -228,7 +228,7 @@ run_policy_with_render(
     q_table,
     num_episodes=3,
     max_steps=100,
-    is_slippery=True,  # 与上面 gym.make 一致
+    is_slippery=False,  # 与上面 gym.make 一致
 )
 
 print_q_table(q_table)
